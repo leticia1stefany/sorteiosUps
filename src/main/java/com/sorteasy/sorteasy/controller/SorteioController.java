@@ -67,11 +67,12 @@ public class SorteioController {
         return participante;
 
     }
-    
+
     @GetMapping("/sorteios/ativos")
     public List<SorteioDTO> sorteiosAtivos (){ 
         return service.sorteiosAtivos();
     }
 
+    
 }
 
