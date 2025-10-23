@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.repository.Repository;
 import org.springframework.stereotype.Service;
 import com.sorteasy.sorteasy.dto.ParticipanteDTO;
 import com.sorteasy.sorteasy.entity.Participante;
@@ -23,7 +24,7 @@ public class ParticipanteService {
     }
 
     public List<ParticipanteDTO> listarPorSorteio(Long id) {
-        List<Participante> participantes = repository.findBySorteio(id);
+        List<Participante> participantes = repository.listarPorSorteio(id);
 
         return participantes.stream()
                 .map(this::toDTO)
@@ -40,6 +41,9 @@ public class ParticipanteService {
         ParticipanteDTO dto = new ParticipanteDTO();
         BeanUtils.copyProperties(participante, dto);
         return dto;
+    }
+    public void deletarById(Long id) {
+        repository.deletarById(id);
     }
 
 }

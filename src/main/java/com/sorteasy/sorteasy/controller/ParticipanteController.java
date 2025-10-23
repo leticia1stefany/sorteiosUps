@@ -3,6 +3,8 @@ package com.sorteasy.sorteasy.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,6 +15,8 @@ import com.sorteasy.sorteasy.dto.ParticipanteDTO;
 import com.sorteasy.sorteasy.service.ParticipanteService;
 
 import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("/participantes")
@@ -26,9 +30,9 @@ public class ParticipanteController {
         return service.cadastrar(p);
     }
 
-    @GetMapping("/sorteio/{id}")
-    public List<ParticipanteDTO> listarPorSorteio(@PathVariable Long id) {
-        return service.listarPorSorteio(id);
+    @DeleteMapping("/participantes/{id}")
+    public ResponseEntity<Void> deletarParticipante(@PathVariable Long id) {
+        service.deletarById(id);
+        return ResponseEntity.noContent().build();
     }
-
 }

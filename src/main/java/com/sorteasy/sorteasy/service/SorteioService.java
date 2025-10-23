@@ -84,4 +84,15 @@ public class SorteioService {
         return sorteio;
     }
 
+    public List<SorteioDTO> listarPorSorteio(Long id) {
+        return service.listarPorSorteio(id);
+    }
+
+    public List sorteiosAtivos() {
+        List<Sorteio> sorteiosAtivos = repository.findAtivoSorteios();
+        return sorteiosAtivos.stream()
+                .map(this::toDto)
+                .toList();
+    }
+
 }

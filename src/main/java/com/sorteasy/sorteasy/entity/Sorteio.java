@@ -60,7 +60,6 @@ public class Sorteio {
     @Column(nullable = true)
     private LocalDateTime updatedAt;
 
-    public Sorteio(Long id) {
-        this.id = id;
+    @Column(nullable = false)
+    private boolean ativo = true;
     }
-}

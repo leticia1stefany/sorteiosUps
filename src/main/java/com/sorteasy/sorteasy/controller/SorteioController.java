@@ -11,12 +11,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.sorteasy.sorteasy.dto.ParticipanteDTO;
 import com.sorteasy.sorteasy.dto.SorteioDTO;
+import com.sorteasy.sorteasy.repository.SorteioRepository;
 import com.sorteasy.sorteasy.service.SorteioService;
-
 import jakarta.validation.Valid;
+
 
 @RestController
 @RequestMapping("/sorteios")
@@ -24,6 +24,9 @@ public class SorteioController {
 
     @Autowired
     private SorteioService service;
+
+    @Autowired
+    private SorteioRepository SorteioRepository;
 
     @GetMapping
     public List<SorteioDTO> listar() {
@@ -52,4 +55,23 @@ public class SorteioController {
         return participante;
     }
 
+    @GetMapping("/sorteio/{id}")
+    public List<SorteioDTO> listarPorSorteio(@PathVariable Long id) {
+        return service.listarPorSorteio(id);
+    
+    }
+
+    @GetMapping("/sorteios/vencedores")
+    public ParticipanteDTO vencedor(@PathVariable Long id) {
+        ParticipanteDTO participante = service.realizarSorteio(id);
+        return participante;
+
+    }
+    
+    @GetMapping("/sorteios/ativos")
+    public List<SorteioDTO> sorteiosAtivos (){ 
+        return service.sorteiosAtivos();
+    }
+
 }
+
